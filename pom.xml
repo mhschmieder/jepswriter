@@ -11,7 +11,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>jepswriter</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <packaging>jar</packaging>
 
     <name>jepswriter</name>
@@ -54,7 +54,7 @@
         <dependency>
             <groupId>com.mhschmieder</groupId>
             <artifactId>jgraphics</artifactId>
-            <version>1.0.1</version>
+            <version>1.0.2</version>
         </dependency>
     </dependencies>
 
