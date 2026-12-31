@@ -33,7 +33,6 @@ module jepswriter {
     exports com.mhschmieder.jepswriter.dsc;
     exports com.mhschmieder.jepswriter.graphics;
     exports com.mhschmieder.jepswriter.operators;
-    requires commons.math3;
     requires java.desktop;
     requires jgraphics;
 }
