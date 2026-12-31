@@ -33,7 +33,6 @@ package com.mhschmieder.jepswriter;
 import com.mhschmieder.jepswriter.dsc.EpsDscUtilities;
 import com.mhschmieder.jepswriter.operators.EpsPageOperators;
 import com.mhschmieder.jgraphics.util.GraphicsUtilities;
-import org.apache.commons.math3.util.FastMath;
 
 /**
  * {@code EpsDocumentUtilities} is a utility class for methods related to EPS
@@ -112,8 +111,8 @@ public final class EpsDocumentUtilities {
         // DSC headers only support integers, so we round up the bounds.
         final int boundingBoxMinX = 0;
         final int boundingBoxMinY = 0;
-        final int boundingBoxMaxX = ( int ) FastMath.ceil( pageWidth );
-        final int boundingBoxMaxY = ( int ) FastMath.ceil( pageHeight );
+        final int boundingBoxMaxX = ( int ) StrictMath.ceil( pageWidth );
+        final int boundingBoxMaxY = ( int ) StrictMath.ceil( pageHeight );
         EpsDscUtilities.writeDscHeader( stringBuilder,
                                         title,
                                         creator,
@@ -123,8 +122,8 @@ public final class EpsDocumentUtilities {
                                         boundingBoxMaxY );
 
         // Calculate the source dimensions from the original mix/max values.
-        final float sourceWidth = FastMath.abs( maxX - minX );
-        final float sourceHeight = FastMath.abs( maxY - minY );
+        final float sourceWidth = StrictMath.abs( maxX - minX );
+        final float sourceHeight = StrictMath.abs( maxY - minY );
 
         // Calculate the scale factor of the source layout to the target page,
         // in such a way that neither dimension is clipped nor distorted. This

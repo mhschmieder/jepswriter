@@ -40,7 +40,6 @@ import com.mhschmieder.jgraphics.shape.DrawMode;
 import com.mhschmieder.jgraphics.shape.ShapeUtilities;
 import com.mhschmieder.jgraphics.text.AttributedTextUtilities;
 import com.mhschmieder.jgraphics.util.GraphicsUtilities;
-import org.apache.commons.math3.util.FastMath;
 
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
@@ -2365,10 +2364,10 @@ public final class EpsGraphics2D extends Graphics2D {
         // Although the Rectangle should be integer based, it is safer to assume
         // otherwise and to round to the nearest integer just in case.
         final Rectangle clipBounds = getClipBounds();
-        rectangle.setLocation( ( int ) FastMath.round( clipBounds.getX() ),
-                               ( int ) FastMath.round( clipBounds.getY() ) );
-        rectangle.setSize( ( int ) FastMath.round( clipBounds.getWidth() ),
-                           ( int ) FastMath.round( clipBounds.getHeight() ) );
+        rectangle.setLocation( ( int ) StrictMath.round( clipBounds.getX() ),
+                               ( int ) StrictMath.round( clipBounds.getY() ) );
+        rectangle.setSize( ( int ) StrictMath.round( clipBounds.getWidth() ),
+                           ( int ) StrictMath.round( clipBounds.getHeight() ) );
 
         return rectangle;
     }

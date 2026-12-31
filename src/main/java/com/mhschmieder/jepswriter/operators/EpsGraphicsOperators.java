@@ -34,7 +34,6 @@ import com.mhschmieder.jepswriter.EpsWriter;
 import com.mhschmieder.jgraphics.color.ColorConstants;
 import com.mhschmieder.jgraphics.color.ColorMode;
 import com.mhschmieder.jgraphics.color.ColorUtilities;
-import org.apache.commons.math3.util.FastMath;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -333,7 +332,7 @@ public final class EpsGraphicsOperators {
         lineWidthOperator.append( " setlinewidth" );
         epsWriter.append( lineWidthOperator.toString() );
 
-        final float miterLimit = FastMath.max( 1f, stroke.getMiterLimit() );
+        final float miterLimit = StrictMath.max( 1f, stroke.getMiterLimit() );
         final StringBuilder miterLimitOperator = new StringBuilder();
         miterLimitOperator.append( miterLimit );
         miterLimitOperator.append( " setmiterlimit" );
